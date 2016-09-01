@@ -1,10 +1,10 @@
 # Basic concept
 
-`ClassMapper<T>` is a class template that helps creating mapping between C++ classes and exposed Javascript classes and provides a way to map constructor, methods, getter and setter in a 1:1 manner between the two.
+`ClassMapper<T>` is a class template that helps creating mapping between C++ classes and exposed Javascript classes and provides a way to map constructor, methods, getter and setter in a 1:1 manner between the two.  
 
 # Example
 
-```
+```C++
 class MyClass : public ClassMapper<MyClass>
 {
 public:
