@@ -170,7 +170,8 @@ MyClass *MyClass::Constructor(JSContext *cx, JS::CallArgs &args,
     JS::HandleObject obj)
 {
     MyClass *myclass = new MyClass();
-    myclass->root(); // Tells the JS engine to keep a reference to the underlying JSObject.
+    myclass->root(); // Tells the JS engine to keep a
+                     // reference to the underlying JSObject.
     return myclass();
 }
 ```
@@ -181,7 +182,8 @@ function foobar()
     var x = new MyClass("hello");
 
     // After foobar() has returned, |x| becomes unreachable to the JavaScript code.
-    // However, |x| was internally maked as reachable by calling |myclass->root()| meanings 
+    // However, |x| was internally maked as
+    // reachable by calling |myclass->root()| meanings 
     // it's still reachable by C++
 }
 
