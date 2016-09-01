@@ -278,3 +278,10 @@ void MyClass::RegisterObject(JSContext *cx)
     MyClass::ExposeClass<1>(cx, "MyClass", JSCLASS_HAS_RESERVED_SLOTS(2));
 }
 ```
+
+Please note that it's not possible to use `JSCLASS_HAS_PRIVATE` because it's internally used and reserved by ClassMapper.
+
+## Replacing the default JSClass entirely.
+
+It's possible to replace the default JSClass by setting the static method `static JSClass *GetJSClass();` on your Class.
+
