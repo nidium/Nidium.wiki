@@ -189,3 +189,5 @@ function foobar()
 
 foobar();
 ```
+
+It's now up to the C++ to call either `unroot()` on the instance or directly `delete` the object.
