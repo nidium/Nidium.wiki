@@ -263,3 +263,18 @@ if (myclass != nullptr) {
 ```C++
 JS::RootedObject my_js_object(cx, myclass->getJSObject());
 ```
+
+# Custom JSClass flags and properties
+
+A default `JSClass *` is created per ClassMapper<T> variant (but has the same address for different instance of the same variant).  
+
+It's possible to pass over custom flags (`.flags` field of `struct JSClass`) via `ClassMapper<T>::ExposeClass` third argument.
+
+### Example
+
+```C++
+void MyClass::RegisterObject(JSContext *cx)
+{
+    MyClass::ExposeClass<1>(cx, "MyClass", JSCLASS_HAS_RESERVED_SLOTS(2));
+}
+```
