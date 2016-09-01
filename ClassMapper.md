@@ -209,9 +209,18 @@ socket.onaccept = function(client) {
 
 It's however possible for the user to change the prototype of `SocketClientConnection`, so we need to expose this Class to the JavaScript but disallow its constructor.
 
-### Example in a browser
+### Example
 
 ```javascript
-var test = new Window(); // Uncaught TypeError: Illegal constructor(…)
-var test = new CanvasRenderingContext2D(); // Uncaught TypeError: Illegal constructor(…)
+// Error
+var test = new SocketClientConnection(); // Uncaught TypeError: Illegal constructor(…)
+```
+
+```javascript
+SocketClientConnection.prototype.foo = 42;
+
+var socket = new Socket(8080).listen();
+socket.onaccept = function(client) {
+    console.log(client.foo); // 42
+}
 ```
