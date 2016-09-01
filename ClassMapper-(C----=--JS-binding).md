@@ -163,6 +163,8 @@ Let's say you have some internal pending operation on your C++ object and you do
 
 The only thing you need to do is called `root()` on your C++ instance.
 
+### Example of C++ controlled lifetime
+
 ```C++
 MyClass *MyClass::Constructor(JSContext *cx, JS::CallArgs &args,
     JS::HandleObject obj)
