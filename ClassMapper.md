@@ -41,9 +41,9 @@ void MyClass::RegisterObject(JSContext *cx)
         Prototype is available through "MyClass.prototype"
     */
     MyClass::ExposeClass<1>(cx, "MyClass");
-                         ^-------,
-                                 Minimum number of arguments
-                                 for the Constructor
+//                       ^-------,
+//                               Minimum number of arguments
+//                               for the Constructor
 }
 
 /**
