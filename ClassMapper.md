@@ -191,3 +191,19 @@ foobar();
 ```
 
 It's now up to the C++ to call either `unroot()` on the instance or directly `delete` the object.
+
+# Non constructible Class
+
+It's possible that a JS class is not constructible by the end-user but only by the C++.
+For instance, image a `Socket` class (which is constructible), where an instance of `SocketClientConnection` is passed as a callback argument when a connection is established.  
+In that case, the user doesn't have to create the instance manually.
+
+### Example
+
+```javascript
+var socket = new Socket(8080).listen();
+socket.onaccept = function(client) {
+    // client is an instance of SocketClientConnection
+}
+```
+
