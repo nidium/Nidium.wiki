@@ -242,7 +242,7 @@ JS::RootedObject jinstance(m_Cx,
 
 # Relationship between `JSObject` and C++ instance
 
-Since `ClassMapper<T>` maps a JS Class to a C++ Class, there is a close relationship between a `JSObject` and its C++ mapped object.
+Because `ClassMapper<T>` maps a JS Class to a C++ Class, there is a close relationship between a `JSObject` and its C++ mapped object.
 
 You can easily retrieve a `JSObject` from a `ClassMapper<T>` instance and Vice versa.
 
