@@ -143,7 +143,7 @@ ClassMapper provides 2 way to managed the lifetime of instantiated objects.
 
 The default behaviour is to let the JS garbage collector handles the destruction of the object. That is, when the object become unreachable from the JS code, the JS engine will finalize the underlying `JSObject` and ClassMapper will `delete` the C++ instance.
 
-### Example
+### Example of GC controlled lifetime
 
 ```javascript
 function foobar()
@@ -153,6 +153,34 @@ function foobar()
     // After foobar() has returned, |x| becomes unreachable
     // and is marked for deletion by the garbage collector.
     // The C++ destructor ~MyClass() is then automatically called.
+}
+
+foobar();
+```
+
+However it's also possible for a ClassMapper instance to takeover the control over the lifetime of the object.
+Let's say you have some internal pending operation on your C++ object and you don't want the GC to delete the instance for you.
+
+The only thing you need to do is called `root()` on your C++ instance.
+
+```C++
+MyClass *MyClass::Constructor(JSContext *cx, JS::CallArgs &args,
+    JS::HandleObject obj)
+{
+    MyClass *myclass = new MyClass();
+    myclass->root(); // Tells the JS engine to keep a reference to the underlying JSObject.
+    return myclass();
+}
+```
+
+```javascript
+function foobar()
+{
+    var x = new MyClass("hello");
+
+    // After foobar() has returned, |x| becomes unreachable to the JavaScript code.
+    // However, |x| was internally maked as reachable by calling |myclass->root()| meanings 
+    // it's still reachable by C++
 }
 
 foobar();
