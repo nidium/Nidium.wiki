@@ -228,3 +228,13 @@ socket.onaccept = function(client) {
     console.log(client.foo); // 42
 }
 ```
+
+In order to create a non constructible Class, the only thing you need is to omit the `Constructor` method in your C++ class (`static T *Constructor()`).
+
+You can then create an instance from the C++ using `ClassMapper<T>::CreateObject()` :
+
+```C++
+MyClass *myclass = new MyClass();
+JS::RootedObject jinstance(m_Cx,
+    MyClass::CreateObject(m_Cx, myclass));
+```
