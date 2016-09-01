@@ -158,7 +158,7 @@ function foobar()
 foobar();
 ```
 
-However it's also possible for a ClassMapper instance to takeover the control over the lifetime of the object.
+However it's also possible for a ClassMapper instance to takeover the ownership of the object and controls its lifetime.
 Let's say you have some internal pending operation on your C++ object and you don't want the GC to delete the instance for you.
 
 The only thing you need to do is to call `root()` on your C++ instance.
