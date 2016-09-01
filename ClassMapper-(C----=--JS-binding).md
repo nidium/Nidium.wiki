@@ -136,3 +136,24 @@ JSPropertySpec *MyClass::ListProperties()
     return props;
 }
 ```
+
+# GC Rooting and object lifetime
+
+ClassMapper provides 2 way to managed the lifetime of the instantiated object.  
+
+The default behaviour is to let the JS garbage collector handles the destruction of the object. That is, when the object become unreachable from the JS code, the JS engine will finalize the underlying `JSObject` and ClassMapper will `delete` the C++ instance.
+
+### Example
+
+```javascript
+function foobar()
+{
+    var x = new MyClass("hello");
+
+    // After foobar() has returned, |x| becomes unreachable
+    // and is marked for deletion by the garbage collector.
+    // The C++ destructor ~MyClass() is then automatically called.
+}
+
+foobar();
+```
