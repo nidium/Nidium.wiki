@@ -233,6 +233,7 @@ In order to create a non constructible Class, the only thing you need is to omit
 
 You can then create an instance from the C++ using `ClassMapper<T>::CreateObject()` :
 
+### Create instance from C++
 ```C++
 MyClass *myclass = new MyClass();
 JS::RootedObject jinstance(m_Cx,
