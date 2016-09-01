@@ -141,7 +141,7 @@ JSPropertySpec *MyClass::ListProperties()
 
 ClassMapper provides two different ways to handle the lifetime of instantiated objects.  
 
-The default behavior is to let the JS garbage collector handles the destruction of the object. That is, when the object become unreachable from the JS code, the JS engine will finalize the underlying `JSObject` and ClassMapper will `delete` the C++ instance.
+The default behavior is to let the JS garbage collector handles the destruction of the object. That is, when the object become unreachable from the JS code, the JS engine will finalize the underlying `JSObject` and ClassMapper will `delete` the C++ instance.  
 
 ### Example of GC controlled lifetime
 
@@ -158,10 +158,10 @@ function foobar()
 foobar();
 ```
 
-However it's also possible for a ClassMapper instance to takeover the ownership of the object and controls its lifetime.
-Let's say you have some internal pending operation on your C++ object and you don't want the GC to delete the instance for you.
+However it's also possible for a ClassMapper instance to takeover the ownership of the object and controls its lifetime.  
+Let's say you have some internal pending operation on your C++ object and you don't want the GC to delete the instance for you.  
 
-The only thing you need to do is to call `root()` on your C++ instance.
+The only thing you need to do is to call `root()` on your C++ instance.  
 
 ### Example of C++ controlled lifetime
 
