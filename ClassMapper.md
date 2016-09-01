@@ -239,3 +239,26 @@ MyClass *myclass = new MyClass();
 JS::RootedObject jinstance(m_Cx,
     MyClass::CreateObject(m_Cx, myclass));
 ```
+
+# Relationship between `JSObject` and C++ instance
+
+Since `ClassMapper<T>` maps a JS Class to a C++ Class, there is a close relationship between a `JSObject` and its C++ mapped object.
+
+You can easily retrieve a `JSObject` from a `ClassMapper<T>` instance and Vice versa.
+
+### Get a C++ object from a JSObject
+
+`ClassMapper<T>::GetInstance(JS::HandleObject)` returns the mapped C++ object if existing. Otherwise returns `nullptr`
+
+```C++
+MyClass *myclass = MyClass::GetInstance(a_js_object);
+if (myclass != nullptr) {
+
+}
+```
+
+### Get a JSObject from a C++ object
+
+```C++
+JS::RootedObject my_js_object(cx, myclass->getJSObject());
+```
