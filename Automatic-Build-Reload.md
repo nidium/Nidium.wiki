@@ -1,12 +1,10 @@
-## Automatic build
-Linux : 
+## entr : 
 ```
-TODO
+find path_to_my_project -type f| entr -r path_to_nidium/nidium path_to_my_project/my_app.nml
 ```
 
+## osascript : 
 
-## Automatic reload
-OSX : 
 ```
 #!/usr/bin/env bash
 
@@ -20,5 +18,10 @@ else
     osascript -e 'activate application "Nidium"
     tell application "System Events" to keystroke "r" using command down'
 fi
+```
 
+# xdotool:
+
+```
+#todo
 ```
