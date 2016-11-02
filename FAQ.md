@@ -1,97 +1,60 @@
-# Nidium FAQ
+### What is the prupose of nidium?
+Creating high performance JavaScript applications without the browser stack.
 
-**Q:** _What is the prupose of ɳidium?_
+### Does nidium require a GPU?
+Yes
 
-**A:** Creating high performance JavaScript applications without the browser stack.
+### What platform nidium currently support?
 
----
-
-**Q:** _Does ɳidium require a GPU?_
-
-**A:** Yes
-
----
-
-**Q:** _What platform ɳidium currently support?_
-
-**A:** As of today, ɳidium runs on `linux` and `OSX`. The port to Android is still a work in progress. Windows port is in our top priority list.  
+As of today, nidium runs on `linux` and `OSX`. The port to Android is still a work in progress. Windows port is in our top priority list.  
 Feel free to contact us if you need information on a specific platform.
 
----
+### Can I use nidium as a kind of game-engine?
 
-**Q:** _Can I use ɳidium as a kind of game-engine?_
+Yes. It does an amazing job at rendering, but there is no physic-engine behind, or any 3D engine built in.
 
-**A:** Yes. It does an amazing job at rendering, but there is no physic-engine behind, or any 3D engine built in.
+### Is nidium a kind of browser?
 
----
+Yes & No. Nidium has similarities with a browser, but it's definitely not a browser (No HTML)
 
-**Q:** _Is ɳidium a kind of browser?_
+### How does it compare to `node-webkit` or `electron` ?
 
-**A:** Yes & No. Nidium has similarities with a browser, but it's definitely not a browser (No HTML)
+ nidium is not built on top of a browser.
 
----
+### How does it compare to `flash`?
 
-**Q:** _How does it compare to `node-webkit` or `electron` ?_
+Both nidium and flash use vector graphics, but nidium is not a browser plugin. With nidium, you write application using JavaScript instead of ActionScript. And of course, it's open source :)
 
-**A:**  ɳidium is not built on top of a browser.
+### How does it compare to `openframeworks`?
 
----
+nidium lets you use plain JavaScript instead of C++.
 
-**Q:** _How does it compare to `flash`?_
+### Why did you make a server version?
 
-**A:** Both ɳidium and flash use vector graphics, but ɳidium is not a browser plugin. With ɳidium, you write application using JavaScript instead of ActionScript. And of course, it's open source :)
-
----
-
-**Q:** _How does it compare to `openframeworks`?_
-
-**A:** ɳidium lets you use plain JavaScript instead of C++.
-
----
-
-**Q:** _Why did you make a server version?_
-
-**A:** The core components were designed to be reused as a library.
-   We needed a very fast, low latency, robust server. As the async network layer is very fast and we dogfooded ɳidium to outperform Node.js/Socket.IO. 
+The core components were designed to be reused as a library.
+   We needed a very fast, low latency, robust server. As the async network layer is very fast and we dogfooded nidium to outperform Node.js/Socket.IO. 
    This server has been tested in production environement (>810M requests / day).
-   Off course, ɳidium (frontend) has the same built-in server, which can give your application amazing posibilities.
+   Off course, nidium (frontend) has the same built-in server, which can give your application amazing posibilities.
 
----
+### Will there be a kind of `comet` or `push` module?
 
-**Q:** _Will there be a kind of `comet` or `push` module?_
-
-**A:** Yes! This project is build around the networklayer that was also used in the
+Yes! This project is build around the networklayer that was also used in the
    [APE-Project](http://ape-project.org/). You can expect some cool stuffs in a near future.
 
----
+### Can I use `ES6` features?
 
-**Q:** _Can I use `ES6` features?_
-
-**A:** Yes [several](https://kangax.github.io/compat-table/es6/#firefox31). Currently 
+Yes [several](https://kangax.github.io/compat-table/es6/#firefox31). Currently 
    we are focussing to add more features and modules, but we will definitely 
    extend es6 support.
 
----
+### Can I reuse `Node.js` modules?
 
-**Q:** _Can I reuse `Node.js` modules?_
+Yes & No. Nidium has support for `require()` but NodeJS API has not been ported to Nidium. So this means that any modules that use NodeJS specific API/features will not work.
 
-**A:** Yes & No. Nidium has support for `require()` but NodeJS API has not been ported to Nidium. So this means that any modules that use NodeJS specific API/features will not work.
+### Any plan to make nidium compatible with NodeJS API?
 
----
+Yes, but this is not yet_ on our top priority list. 
 
-**Q:** _Any plan to make ɳidium compatible with NodeJS API?_
+### How can I help?
 
-**A:** Yes, but this is not _yet_ on our top priority list. 
-
----
-
-**Q:** _What is this `konstrucktor.py`?_
-
-**A:** That is a nifty tool to download dependencies, generate gyp files, and pass 
-   configuration flags around.
-
----
-
-**Q:** _How can I help?_
-
-**A:** Head over our slack channel and come chat with us :)
+Head over our IRC channel #nidium on freenode and come chat with us :)
