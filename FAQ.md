@@ -31,10 +31,7 @@ nidium lets you use plain JavaScript instead of C++.
 
 ### Why did you make a server version?
 
-The core components were designed to be reused as a library.
-   We needed a very fast, low latency, robust server. As the async network layer is very fast and we dogfooded nidium to outperform Node.js/Socket.IO. 
-   This server has been tested in production environement (>810M requests / day).
-   Off course, nidium (frontend) has the same built-in server, which can give your application amazing posibilities.
+At some point of nidium development we needed a very fast, low latency, robust server. As the core components were designed to be reused as a library, we naturally built a server version out of nidium.
 
 ### Will there be a kind of `comet` or `push` module?
 
