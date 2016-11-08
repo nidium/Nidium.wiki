@@ -19,7 +19,7 @@ Yes & No. Nidium has similarities with a browser, but it's definitely not a brow
 
 ### How does it compare to `node-webkit` or `electron` ?
 
- nidium is not built on top of a browser.
+ nidium is not built on top of a browser or nodejs.
 
 ### How does it compare to `flash`?
 
@@ -27,22 +27,15 @@ Both nidium and flash use vector graphics, but nidium is not a browser plugin. W
 
 ### How does it compare to `openframeworks`?
 
-nidium lets you use plain JavaScript instead of C++.
+nidium lets you use plain JavaScript instead of C++ (though you can also write C++ modules in nidium).
 
 ### Why did you make a server version?
 
 At some point of nidium development we needed a very fast, low latency, robust server. As the core components were designed to be reused as a library, we naturally built a server version out of nidium.
 
-### Will there be a kind of `comet` or `push` module?
-
-Yes! This project is build around the networklayer that was also used in the
-   [APE-Project](http://ape-project.org/). You can expect some cool stuffs in a near future.
-
 ### Can I use `ES6` features?
 
-Yes [several](https://kangax.github.io/compat-table/es6/#firefox31). Currently 
-   we are focussing to add more features and modules, but we will definitely 
-   extend es6 support.
+Yes [several](https://kangax.github.io/compat-table/es6/#firefox45). Nidium is built on top of SpiderMonkey and we're doing our best to follow their release.
 
 ### Can I reuse `Node.js` modules?
 
