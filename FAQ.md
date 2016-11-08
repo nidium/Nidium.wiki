@@ -11,7 +11,8 @@ Feel free to contact us if you need information on a specific platform.
 
 ### Can I use nidium as a kind of game-engine?
 
-Yes. It does an amazing job at rendering, but there is no physic-engine behind, or any 3D engine built in.
+Yes. nidium can be used as a foundation to build an engine on top of it (or use an existing one).
+You can for instance already seamlessly run ThreeJS or Phaser.io inside nidium.
 
 ### Is nidium a kind of browser?
 
