@@ -1,4 +1,6 @@
-## Setup
+`This is work in progress. nidium still can't be built entirely on Windows`
+
+## Setup summary (detailed below)
 
 - Windows 10
 - Visual Studio 2013 Ultimate
