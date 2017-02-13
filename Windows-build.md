@@ -9,7 +9,7 @@
 
 ## Build instructions
 
-This is my personal note on my journey to build each nidium dependencies.
+Those are personal notes on my journey to build each nidium dependencies.
 I'm going to start building every dependency in a "standalone" way (that is, without Konstruktor) and write down evey step and software needed.
 
 ### Console2
