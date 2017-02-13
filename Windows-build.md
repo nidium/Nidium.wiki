@@ -21,7 +21,7 @@ You can select text using shift+click.
 
 ### Visual studio developer console
 
-Some of the dependencies build using **nmake **(which ships with Visual studio). nmake is "make" for windows and use visual studio command line builder.
+Some of the dependencies build using **nmake** (which ships with Visual studio). nmake is "make" for windows and use visual studio command line builder.
 
 In order to setup a proper build enviroment, one must have all the env variable setup with the build tools bin PATH and so one.  
 Visual studio comes with a _bat_ script in order to achieve this.
