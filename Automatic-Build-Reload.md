@@ -4,7 +4,9 @@ find path_to_my_project -type f| entr -r path_to_nidium/nidium path_to_my_projec
 ```
 
 ## OSX : 
-Save this script as fswatch.sh and run `./fswatch.sh /directory/to/watch`
+- Save this script as `fswatch.sh`
+- `chmod +x fswatch.sh`
+- Run `./fswatch.sh /directory/to/watch`
 ```
 #!/usr/bin/env bash
 
